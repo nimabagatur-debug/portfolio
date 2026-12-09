@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens — RGB triplets so Tailwind opacity modifiers work. */
+:root {
+  --bg: 246 248 252;
+  --surface: 255 255 255;
+  --line: 214 222 235;
+  --ink: 10 18 36;
+  --muted: 84 98 124;
+  --signal: 29 98 240;
+  --lambda: 0 150 190;
+  --grid: 10 18 36;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 4 8 18;
+  --surface: 9 16 32;
+  --line: 28 42 68;
+  --ink: 232 240 255;
+  --muted: 140 158 190;
+  --signal: 56 132 255;
+  --lambda: 34 225 255;
+  --grid: 120 160 220;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: rgb(var(--lambda) / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--lambda));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-lambda;
+  }
+  .h-section {
+    @apply font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-[2.75rem] md:leading-[1.1];
+  }
+  .panel {
+    @apply rounded-2xl border border-line/70 bg-surface/60 backdrop-blur-sm;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 font-mono text-[11px] tracking-wide text-muted;
+  }
+  /* Faint engineering grid used behind sections */
+  .bg-grid {
+    background-image: linear-gradient(rgb(var(--grid) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--grid) / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, rgb(var(--ink)) 20%, rgb(var(--lambda)) 60%, rgb(var(--signal)) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* [placeholder] marker — makes unfinished content easy to spot */
+  .ph {
+    @apply rounded-sm text-muted decoration-lambda/60 decoration-dashed underline-offset-4;
+    text-decoration-line: underline;
+  }
+}
