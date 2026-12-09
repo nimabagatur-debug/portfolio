@@ -27,7 +27,7 @@ export function WebApps() {
         />
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {webProjects.map((p, i) => (
+          {webProjects.filter((p) => !p.hidden).map((p, i) => (
             <motion.li
               key={p.id}
               initial={{ opacity: 0, y: 24 }}

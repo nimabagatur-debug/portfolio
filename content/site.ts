@@ -21,7 +21,7 @@ export const site = {
   employerSince: 2013,
 
   // Used for SEO, Open Graph and the sitemap. Change after deploying.
-  url: "https://your-domain.vercel.app",
+  url: "https://www.nyambaatar.net",
 
   tagline: "Keeping a country's light paths running.",
   intro:
@@ -310,6 +310,7 @@ export type WebProject = {
   tech: string[];
   status: string; // e.g. "Live", "In development", "Prototype", "Internal tool"
   link: string; // full URL, e.g. "https://booknook-mn.vercel.app" — leave "" until ready
+  hidden?: boolean; // true = not shown on the site (e.g. until launch)
 };
 
 export const webProjects: WebProject[] = [
@@ -323,6 +324,7 @@ export const webProjects: WebProject[] = [
     tech: ["Claude API", "Google Maps", "MN / EN", "Vercel"],
     status: "In development",
     link: "",
+    hidden: true, // commercial — show after launch by deleting this line
   },
   {
     id: "booknook",
@@ -343,7 +345,7 @@ export const webProjects: WebProject[] = [
       "A map application for outside-plant telecom infrastructure — fiber cables, conduits, poles, cabinets and splice enclosures — backed by a cloud database built to handle tens of thousands of assets.",
     features: ["Asset map", "KMZ data import", "Database-backed for large datasets"],
     tech: ["Supabase", "Vercel", "Maps"],
-    status: "Live",
+    status: "Internal tool",
     link: "",
   },
   {
@@ -365,7 +367,7 @@ export const webProjects: WebProject[] = [
     features: ["Step-by-step rules", "Beginner friendly", "Mongolian language"],
     tech: ["HTML / CSS", "Vercel"],
     status: "Live",
-    link: "",
+    link: "https://go-mn.vercel.app",
   },
   {
     id: "self-discovery",
@@ -387,6 +389,7 @@ export const webProjects: WebProject[] = [
     tech: ["Web shop"],
     status: "In development",
     link: "",
+    hidden: true, // commercial — show after launch by deleting this line
   },
   {
     id: "frostle",
