@@ -11,7 +11,7 @@ export function Credentials() {
     <section id="credentials" className="relative py-24 md:py-32">
       <div className="shell">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Certifications & training"
           title="Qualifications and languages."
           lead="Certifications, education, languages and ongoing technical training."

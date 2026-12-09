@@ -299,6 +299,108 @@ export const projects: Project[] = [
 // Technologies offered as filter buttons above the project cards.
 export const projectFilters = ["OTN/WDM", "PTN", "Microwave", "SDH", "Interconnect", "Huawei", "ZTE"];
 
+/* ── Web & app projects (personal builds) ───────────────────── */
+
+export type WebProject = {
+  id: string;
+  name: string;
+  tagline: string;
+  outline: string;
+  features: string[];
+  tech: string[];
+  status: string; // e.g. "Live", "In development", "Prototype", "Internal tool"
+  link: string; // full URL, e.g. "https://booknook-mn.vercel.app" — leave "" until ready
+};
+
+export const webProjects: WebProject[] = [
+  {
+    id: "amaraya",
+    name: "Amaraya",
+    tagline: "Travel planner for Mongolian travellers",
+    outline:
+      "A bilingual travel web app: describe a trip and get a free AI-drafted plan, or follow hand-verified city routes from Ulaanbaatar. Booking help, a trip-planner service and an eSIM shop are built in.",
+    features: ["Free AI trip plans", "Verified city routes", "Booking & planner service", "eSIM shop"],
+    tech: ["Claude API", "Google Maps", "MN / EN", "Vercel"],
+    status: "In development",
+    link: "",
+  },
+  {
+    id: "booknook",
+    name: "BookNook · Номын тавиур",
+    tagline: "Book rental service",
+    outline:
+      "A book rental website for Ulaanbaatar: browse the shelf, rent books by the week, and choose delivery or a pickup point. An admin page manages books, rentals and return dates.",
+    features: ["Weekly book rental", "Delivery & pickup points", "Book suggestions", "Admin page"],
+    tech: ["Supabase", "Vercel", "MN / EN"],
+    status: "Live",
+    link: "https://booknook-mn.vercel.app",
+  },
+  {
+    id: "osp",
+    name: "OSP Field Map",
+    tagline: "Outside-plant network map",
+    outline:
+      "A map application for outside-plant telecom infrastructure — fiber cables, conduits, poles, cabinets and splice enclosures — backed by a cloud database built to handle tens of thousands of assets.",
+    features: ["Asset map", "KMZ data import", "Database-backed for large datasets"],
+    tech: ["Supabase", "Vercel", "Maps"],
+    status: "Live",
+    link: "",
+  },
+  {
+    id: "link-budget",
+    name: "DWDM Link Budget Calculator",
+    tagline: "Optical line planning tool",
+    outline:
+      "A visual calculator for a multi-span DWDM line with OADM and OLA sites. Enter span losses and wavelength counts to see amplifier gains, power levels and OSNR in both directions, with suggestions for weak points.",
+    features: ["Line diagram", "Amplifier gain suggestions", "OSNR per direction", "Working & protection routes"],
+    tech: ["HTML / JS", "Optical engineering"],
+    status: "Internal tool",
+    link: "",
+  },
+  {
+    id: "go-rules",
+    name: "Go Rules in Mongolian",
+    tagline: "Learn the game of Go",
+    outline: "A Mongolian-language guide to the rules of Go (Weiqi / Igo / Baduk), written for beginners.",
+    features: ["Step-by-step rules", "Beginner friendly", "Mongolian language"],
+    tech: ["HTML / CSS", "Vercel"],
+    status: "Live",
+    link: "",
+  },
+  {
+    id: "self-discovery",
+    name: "Self-Discovery Tests",
+    tagline: "Personality & career tests",
+    outline:
+      "A bilingual website of self-assessment tests — personality, career interests, logic and relationships — with results delivered straight to a PDF. No results are stored.",
+    features: ["Big Five personality", "RIASEC career interests", "Logic puzzles", "PDF results"],
+    tech: ["MN / EN", "PDF export"],
+    status: "In development",
+    link: "",
+  },
+  {
+    id: "one-product",
+    name: "One-Product Shop",
+    tagline: "One product, every 24 hours",
+    outline: "An online shop that sells a single product at a time, replaced with a new one every 24 hours.",
+    features: ["Single daily product", "24-hour countdown"],
+    tech: ["Web shop"],
+    status: "In development",
+    link: "",
+  },
+  {
+    id: "frostle",
+    name: "Frostle",
+    tagline: "Virtual pet game",
+    outline:
+      "A virtual pet game starring a snow leopard cub. Care has to be balanced — too much or too little lowers its mood — with daily and weekly mood reports.",
+    features: ["Balance-based care", "Mood reports", "Game-over limits"],
+    tech: ["HTML / JS", "Game"],
+    status: "Prototype",
+    link: "",
+  },
+];
+
 /* ── Certifications, education & languages ────────────────── */
 
 export type Credential = {
@@ -352,6 +454,7 @@ export const nav = [
   { id: "expertise", label: "Expertise" },
   { id: "topology", label: "Topology" },
   { id: "projects", label: "Projects" },
+  { id: "web-apps", label: "Web & Apps" },
   { id: "credentials", label: "Credentials" },
   { id: "contact", label: "Contact" },
 ];

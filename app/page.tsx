@@ -4,6 +4,7 @@ import { About } from "@/components/About";
 import { Expertise } from "@/components/Expertise";
 import { Topology } from "@/components/Topology";
 import { Projects } from "@/components/Projects";
+import { WebApps } from "@/components/WebApps";
 import { Credentials } from "@/components/Credentials";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -20,6 +21,7 @@ export default function Home() {
         <Expertise />
         <Topology />
         <Projects />
+        <WebApps />
         <Credentials />
         <Contact />
       </main>
