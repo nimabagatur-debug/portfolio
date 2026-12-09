@@ -9,9 +9,9 @@
  */
 
 export const site = {
-  name: "T Jasen",
+  name: "Nyambaatar Sersendemid (a.k.a Tugchi Jasen)",
   initials: "TJ",
-  title: "Senior IP & Networking Engineer",
+  title: "BackhaulNetworking Engineer",
   industry: "Telecommunications / ICT",
   careerStart: 2005,
   location: "Ulaanbaatar, Mongolia",
@@ -19,15 +19,15 @@ export const site = {
   employerSince: 2013,
 
   // Used for SEO, Open Graph and the sitemap. Change after deploying.
-  url: "https://your-domain.vercel.app",
+  url: "https://nyambaatar.vercel.app",
 
   tagline: "Engineering the networks a country runs on.",
   intro:
     "I design, build and keep nationwide carrier networks running — from the optical layer up through IP/MPLS services. Since 2005 I have worked across transmission and IP, and since 2013 I have been an IP & Networking Engineer at Mobicom, Mongolia.",
 
-  email: "[your.email@example.com]",
+  email: "[nyambaatar@mobicom.mn]",
   linkedin: "https://www.linkedin.com/in/[your-profile]",
-  phone: "", // optional, e.g. "+976 ..." — leave empty to hide
+  phone: "", // optional, e.g. "+976 94091031" — leave empty to hide
   cvFile: "/cv.pdf", // replace public/cv.pdf with your real CV
 
   /**
@@ -43,16 +43,16 @@ export const site = {
 };
 
 export const heroHighlights = [
-  "IP/MPLS core & backbone",
-  "MPLS-TP → IP/MPLS migration",
   "OTN / WDM optical transport",
   "Huawei · ZTE multi-vendor",
+  "IP/MPLS core & backbone",
+  "MPLS-TP → IP/MPLS migration",
 ];
 
 export const about = {
   bio: [
-    "My career began in 2005 in telecommunications transmission, and has grown into end-to-end responsibility for carrier IP and bearer networks: the infrastructure that every mobile, enterprise and internet service ultimately rides on.",
-    "At Mobicom Corporation, Mongolia's first mobile operator, I work on the implementation and maintenance of the nationwide IP and bearer network — IP/MPLS engineering and optimization, the migration from MPLS-TP (PTN) to a pure IP/MPLS network, and integration of Huawei and ZTE platforms into one coherent architecture.",
+    "My career began in 2005 in telecommunications industry, and has grown into end-to-end responsibility for carrier backhaul networks: the infrastructure that every mobile, enterprise and internet service ultimately rides on.",
+    "At Mobicom Corporation, Mongolia's first mobile operator, I work on the implementation and maintenance of the nationwide backhaul network — IP/MPLS engineering and optimization, the migration from MPLS-TP (PTN) to a pure IP/MPLS network, and integration of Huawei and ZTE platforms into one coherent architecture.",
     "Mongolia's distances make every design decision count: long-haul fiber, sparse sites, harsh winters. That shapes how I think about networks — protection first, then capacity, then everything else.",
   ],
   philosophy: [
@@ -94,9 +94,9 @@ export const timeline: TimelineItem[] = [
   },
   {
     period: "2013",
-    title: "IP & Networking Engineer",
+    title: "Networking Engineer",
     org: "Mobicom Corporation LLC",
-    text: "Joined the IP & networking engineering team, working on the nationwide IP and bearer network.",
+    text: "Joined the networking engineering team, working on the nationwide backhaul network.",
   },
   {
     period: "[Year]",
@@ -120,8 +120,7 @@ export const timeline: TimelineItem[] = [
 ];
 
 export const careerHighlights = [
-  "Nationwide IP and bearer network implementation and maintenance",
-  "IP/MPLS network engineering and optimization",
+  "Nationwide backhaul network implementation and maintenance",
   "Migration from MPLS-TP (PTN) to pure IP/MPLS",
   "Multi-vendor integration across Huawei and ZTE",
   "OTN/WDM optical transport networks",
@@ -139,13 +138,7 @@ export type SkillGroup = {
 };
 
 export const skillGroups: SkillGroup[] = [
-  {
-    id: "ip",
-    name: "IP Networking",
-    layer: "L3 · Services & routing",
-    summary: "Carrier routing, MPLS and VPN services across the national backbone.",
-    skills: ["TCP/IP", "BGP", "OSPF", "MPLS", "IP QoS", "EVPN", "L3VPN", "SRv6"],
-  },
+  
   {
     id: "optical",
     name: "Optical Transport",
