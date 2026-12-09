@@ -1,10 +1,10 @@
 "use client";
 
-import { Award, BookOpen, GraduationCap, Mic2, Presentation } from "lucide-react";
+import { Award, BookOpen, GraduationCap, Languages, Mic2 } from "lucide-react";
 import { credentials } from "@/content/site";
 import { Reveal, SectionHeading, T } from "./ui";
 
-const icons = [Award, GraduationCap, Presentation, Mic2, BookOpen];
+const icons = { award: Award, education: GraduationCap, languages: Languages, training: BookOpen, events: Mic2 };
 
 export function Credentials() {
   return (
@@ -13,15 +13,15 @@ export function Credentials() {
         <SectionHeading
           index="05"
           eyebrow="Certifications & training"
-          title="Always learning the next layer."
-          lead="Certifications, vendor training, workshops and conferences that keep the engineering current."
+          title="Qualifications and languages."
+          lead="Certifications, education, languages and ongoing technical training."
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {credentials.map((c, i) => {
-            const Icon = icons[i % icons.length];
+            const Icon = icons[c.icon];
             return (
-              <Reveal key={c.group} delay={i * 0.06} className={i === 0 ? "lg:row-span-2" : ""}>
+              <Reveal key={c.group} delay={i * 0.06} className="">
                 <div className="panel h-full p-6 transition-colors hover:border-lambda/40">
                   <div className="flex items-center gap-3">
                     <span className="grid h-10 w-10 place-items-center rounded-lg border border-line text-lambda">

@@ -12,8 +12,8 @@ export function Hero() {
   const stats = [
     { value: `${years}+`, label: "Years in telecom" },
     { value: String(site.employerSince), label: "Joined Mobicom" },
-    { value: "L0→L3", label: "Optical to IP" },
-    { value: "2", label: "Vendor ecosystems" },
+    { value: "4", label: "Transmission domains" },
+    { value: "2", label: "Vendors worked at" },
   ];
 
   return (
@@ -157,7 +157,7 @@ function TerminalCard({ years }: { years: number }) {
     ["Role", site.title],
     ["Since", `${site.careerStart}  (${years} yrs)`],
     ["Current", site.employer],
-    ["Domains", "IP/MPLS · OTN/WDM"],
+    ["Domains", "OTN/WDM · PTN · MW"],
     ["Location", "Ulaanbaatar, MN"],
   ];
   return (
@@ -172,11 +172,11 @@ function TerminalCard({ years }: { years: number }) {
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
-        <span className="ml-3 text-[11px] text-muted">ub-core-01 — ssh</span>
+        <span className="ml-3 text-[11px] text-muted">ub-otn-01 — ssh</span>
       </div>
       <div className="space-y-1.5 p-5 sm:p-6">
         <p>
-          <span className="text-lambda">tjasen@ub-core-01</span>
+          <span className="text-lambda">{site.handle}@ub-otn-01</span>
           <span className="text-muted">&gt;</span> show engineer brief
         </p>
         <div className="pt-2" />
@@ -204,7 +204,7 @@ function TerminalCard({ years }: { years: number }) {
           </span>
         </motion.p>
         <p className="pt-3">
-          <span className="text-lambda">tjasen@ub-core-01</span>
+          <span className="text-lambda">{site.handle}@ub-otn-01</span>
           <span className="text-muted">&gt;</span>
           <span className="ml-1 inline-block h-4 w-2 translate-y-0.5 animate-pulseDot bg-lambda/80" />
         </p>

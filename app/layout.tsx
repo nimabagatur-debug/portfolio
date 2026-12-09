@@ -6,18 +6,19 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { site } from "@/content/site";
 
-const description = `${site.name} — ${site.title} in ${site.location}. IP/MPLS, OTN/WDM optical transport and multi-vendor carrier networks since ${site.careerStart}.`;
+const description = `${site.name} — ${site.title} in ${site.location}. OTN/WDM, PTN, microwave and optical fiber transmission networks since ${site.careerStart}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} · ${site.title}`, template: `%s · ${site.name}` },
   description,
   keywords: [
-    "IP/MPLS engineer",
+    "transmission engineer",
     "network engineer Mongolia",
     "OTN",
     "DWDM",
-    "MPLS-TP migration",
+    "PTN",
+    "microwave",
     "Huawei",
     "ZTE",
     "telecommunications",
@@ -53,7 +54,7 @@ const jsonLd = {
   jobTitle: site.title,
   worksFor: { "@type": "Organization", name: site.employer },
   address: { "@type": "PostalAddress", addressLocality: "Ulaanbaatar", addressCountry: "MN" },
-  knowsAbout: ["IP/MPLS", "BGP", "OSPF", "EVPN", "SRv6", "OTN", "DWDM", "ROADM", "Network migration"],
+  knowsAbout: ["OTN", "DWDM", "PTN", "Microwave transmission", "Optical fiber networks", "SDH", "Network management"],
   url: site.url,
 };
 

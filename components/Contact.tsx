@@ -56,7 +56,7 @@ export function Contact() {
               Let&apos;s talk <span className="text-gradient">networks</span>.
             </>
           }
-          lead="Open to conversations on carrier network architecture, IP/MPLS migration, optical transport and international collaboration."
+          lead="Open to conversations on transmission networks — OTN/WDM, PTN, microwave and optical fiber — and international interconnection projects."
         />
 
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">

@@ -2,25 +2,27 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Activity, Cable, Network, Server } from "lucide-react";
+import { Activity, Cable, MonitorDot, Network, RadioTower, Waves } from "lucide-react";
 import { skillGroups } from "@/content/site";
 import { Reveal, SectionHeading } from "./ui";
 
 const icons: Record<string, React.ElementType> = {
   ops: Activity,
-  ip: Network,
-  vendors: Server,
-  optical: Cable,
+  nms: MonitorDot,
+  ptn: Network,
+  mw: RadioTower,
+  otn: Waves,
+  fiber: Cable,
 };
 
 // Displayed like a protocol stack: operations on top, photonic layer at the bottom.
-const stackOrder = ["ops", "ip", "vendors", "optical"];
+const stackOrder = ["ops", "nms", "ptn", "mw", "otn", "fiber"];
 
 export function Expertise() {
   const groups = stackOrder
     .map((id) => skillGroups.find((g) => g.id === id))
     .filter(Boolean) as typeof skillGroups;
-  const [active, setActive] = useState(groups[1]?.id ?? groups[0].id);
+  const [active, setActive] = useState(groups.find((x) => x.id === "otn")?.id ?? groups[0].id);
   const g = groups.find((x) => x.id === active)!;
   const slot = groups.findIndex((x) => x.id === active) + 1;
 
@@ -32,7 +34,7 @@ export function Expertise() {
           index="02"
           eyebrow="Technical expertise"
           title="The full stack — from wavelength to service."
-          lead="Skills arranged the way the network is: operations on top, IP services and routing, the vendor platforms they run on, and the optical layer underneath. Select a layer to light up its line card."
+          lead="Skills arranged the way the network is: operations and management on top, packet and radio transport in the middle, and the optical layer and fiber plant underneath. Select a layer to light up its line card."
         />
 
         <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">

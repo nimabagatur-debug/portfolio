@@ -12,10 +12,10 @@ type N = { id: string; x: number; y: number; tier: Tier; label: string };
 const NODES: N[] = [
   { id: "DC", x: 90, y: 70, tier: "ext", label: "Data centre" },
   { id: "IGW", x: 710, y: 70, tier: "ext", label: "Int'l gateway" },
-  { id: "P1", x: 320, y: 80, tier: "core", label: "Core P-1" },
-  { id: "P2", x: 480, y: 80, tier: "core", label: "Core P-2" },
-  { id: "P3", x: 545, y: 200, tier: "core", label: "Core P-3" },
-  { id: "P4", x: 255, y: 200, tier: "core", label: "Core P-4" },
+  { id: "P1", x: 320, y: 80, tier: "core", label: "OTN-1" },
+  { id: "P2", x: 480, y: 80, tier: "core", label: "OTN-2" },
+  { id: "P3", x: 545, y: 200, tier: "core", label: "OTN-3" },
+  { id: "P4", x: 255, y: 200, tier: "core", label: "OTN-4" },
   { id: "A1", x: 120, y: 305, tier: "agg", label: "Agg-1" },
   { id: "A2", x: 320, y: 320, tier: "agg", label: "Agg-2" },
   { id: "A3", x: 480, y: 320, tier: "agg", label: "Agg-3" },
@@ -166,7 +166,7 @@ export function Topology() {
               <svg viewBox="0 0 800 480" className="block h-auto w-full min-w-[680px]" role="img" aria-label="Network topology diagram">
                 {/* tier labels */}
                 {[
-                  ["CORE", 140],
+                  ["BACKBONE", 140],
                   ["AGGREGATION", 312],
                   ["ACCESS", 455],
                 ].map(([t, y]) => (
