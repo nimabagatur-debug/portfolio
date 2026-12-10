@@ -315,38 +315,15 @@ export type WebProject = {
 
 export const webProjects: WebProject[] = [
   {
-    id: "amaraya",
-    name: "Amaraya",
-    tagline: "Travel planner for Mongolian travellers",
+    id: "alarm-handbook",
+    name: "Transmission Alarm Handbook",
+    tagline: "Alarm reference for transmission engineers",
     outline:
-      "A bilingual travel web app: describe a trip and get a free AI-drafted plan, or follow hand-verified city routes from Ulaanbaatar. Booking help, a trip-planner service and an eSIM shop are built in.",
-    features: ["Free AI trip plans", "Verified city routes", "Booking & planner service", "eSIM shop"],
-    tech: ["Claude API", "Google Maps", "MN / EN", "Vercel"],
-    status: "In development",
-    link: "",
-    hidden: true, // commercial — show after launch by deleting this line
-  },
-  {
-    id: "booknook",
-    name: "BookNook · Номын тавиур",
-    tagline: "Book rental service",
-    outline:
-      "A book rental website for Ulaanbaatar: browse the shelf, rent books by the week, and choose delivery or a pickup point. An admin page manages books, rentals and return dates.",
-    features: ["Weekly book rental", "Delivery & pickup points", "Book suggestions", "Admin page"],
-    tech: ["Supabase", "Vercel", "MN / EN"],
+      "A searchable, bilingual reference for common transmission alarms on Huawei and ZTE WDM/OTN, PTN and microwave equipment. Each alarm explains its meaning, likely causes, how to check, how to fix and how it clears — styled like a NOC alarm console.",
+    features: ["Searchable alarm cards", "Root-cause vs. downstream alarms", "Cross-vendor alarm mapping", "Troubleshooting workflow"],
+    tech: ["Huawei", "ZTE", "MN / EN", "Vercel"],
     status: "Live",
-    link: "https://booknook-mn.vercel.app",
-  },
-  {
-    id: "osp",
-    name: "OSP Field Map",
-    tagline: "Outside-plant network map",
-    outline:
-      "A map application for outside-plant telecom infrastructure — fiber cables, conduits, poles, cabinets and splice enclosures — backed by a cloud database built to handle tens of thousands of assets.",
-    features: ["Asset map", "KMZ data import", "Database-backed for large datasets"],
-    tech: ["Supabase", "Vercel", "Maps"],
-    status: "Internal tool",
-    link: "",
+    link: "https://trx-alarm-handbook.vercel.app",
   },
   {
     id: "link-budget",
@@ -360,6 +337,39 @@ export const webProjects: WebProject[] = [
     link: "",
   },
   {
+    id: "osp",
+    name: "OSP Field Map",
+    tagline: "Outside-plant network map",
+    outline:
+      "A map application for outside-plant telecom infrastructure — fiber cables, conduits, poles, cabinets and splice enclosures — backed by a cloud database built to handle tens of thousands of assets.",
+    features: ["Asset map", "KMZ data import", "Database-backed for large datasets"],
+    tech: ["Supabase", "Vercel", "Maps"],
+    status: "Internal tool",
+    link: "",
+  },
+  {
+    id: "svayam",
+    name: "Svayam · Сваям",
+    tagline: "Self-discovery tests for teens and students",
+    outline:
+      "A bilingual self-discovery website with 14 free tests on personality, skills, relationships and career interests. Questions come one per screen, results appear as colored bars and can be downloaded as a PDF report. Nothing is saved.",
+    features: ["14 free tests", "Big Five personality", "One question per screen", "PDF results report"],
+    tech: ["MN / EN", "PDF export", "Vercel"],
+    status: "Live",
+    link: "https://svayam-mn.vercel.app",
+  },
+  {
+    id: "booknook",
+    name: "BookNook · Номын тавиур",
+    tagline: "Book rental service",
+    outline:
+      "A book rental website for Ulaanbaatar: browse the shelf, rent books by the week, and choose delivery or a pickup point. An admin page manages books, rentals and return dates.",
+    features: ["Weekly book rental", "Delivery & pickup points", "Book suggestions", "Admin page"],
+    tech: ["Supabase", "Vercel", "MN / EN"],
+    status: "Live",
+    link: "https://booknook-mn.vercel.app",
+  },
+  {
     id: "go-rules",
     name: "Go Rules in Mongolian",
     tagline: "Learn the game of Go",
@@ -368,28 +378,6 @@ export const webProjects: WebProject[] = [
     tech: ["HTML / CSS", "Vercel"],
     status: "Live",
     link: "https://go-mn.vercel.app",
-  },
-  {
-    id: "self-discovery",
-    name: "Self-Discovery Tests",
-    tagline: "Personality & career tests",
-    outline:
-      "A bilingual website of self-assessment tests — personality, career interests, logic and relationships — with results delivered straight to a PDF. No results are stored.",
-    features: ["Big Five personality", "RIASEC career interests", "Logic puzzles", "PDF results"],
-    tech: ["MN / EN", "PDF export"],
-    status: "In development",
-    link: "",
-  },
-  {
-    id: "one-product",
-    name: "One-Product Shop",
-    tagline: "One product, every 24 hours",
-    outline: "An online shop that sells a single product at a time, replaced with a new one every 24 hours.",
-    features: ["Single daily product", "24-hour countdown"],
-    tech: ["Web shop"],
-    status: "In development",
-    link: "",
-    hidden: true, // commercial — show after launch by deleting this line
   },
   {
     id: "frostle",
@@ -401,6 +389,29 @@ export const webProjects: WebProject[] = [
     tech: ["HTML / JS", "Game"],
     status: "Prototype",
     link: "",
+  },
+  {
+    id: "amaraya",
+    name: "Amaraya",
+    tagline: "Travel planner for Mongolian travellers",
+    outline:
+      "A bilingual travel web app: describe a trip and get a free AI-drafted plan, or follow hand-verified city routes from Ulaanbaatar. Booking help, a trip-planner service and an eSIM shop are built in.",
+    features: ["Free AI trip plans", "Verified city routes", "Booking & planner service", "eSIM shop"],
+    tech: ["Claude API", "Google Maps", "MN / EN", "Vercel"],
+    status: "In development",
+    link: "",
+    hidden: true, // commercial — show after launch by deleting this line
+  },
+  {
+    id: "one-product",
+    name: "One-Product Shop",
+    tagline: "One product, every 24 hours",
+    outline: "An online shop that sells a single product at a time, replaced with a new one every 24 hours.",
+    features: ["Single daily product", "24-hour countdown"],
+    tech: ["Web shop"],
+    status: "In development",
+    link: "",
+    hidden: true, // commercial — show after launch by deleting this line
   },
 ];
 
