@@ -25,7 +25,7 @@ export const site = {
 
   tagline: "Keeping a country's light paths running.",
   intro:
-    "Responsible for deploying, configuring, and maintaining the transmission networks that support Mongolia’s mobile and data traffic, including OTN/WDM backbones, PTN, microwave, and optical fiber infrastructure. Professional experience dates back to 2005, covering equipment vendors Huawei and ZTE, followed by the operator side at Mobicom since 2013.",
+    "Responsible for deploying, configuring, and maintaining the transmission networks that support Mobicom's (Mongolian mobile operator) mobile and data traffic, including OTN/WDM backbones, PTN, microwave, and optical fiber infrastructure. Professional experience dates back to 2005, covering equipment vendors Huawei and ZTE, followed by the operator side at Mobicom since 2013.",
 
   email: "nyambaatar@mobicom.mn",
   linkedin: "https://www.linkedin.com/in/[your-profile]",
