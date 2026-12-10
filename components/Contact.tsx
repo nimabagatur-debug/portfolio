@@ -49,7 +49,7 @@ export function Contact() {
       <div className="pointer-events-none absolute -bottom-40 left-1/2 -z-10 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-signal/15 blur-[140px]" />
       <div className="shell">
         <SectionHeading
-          index="07"
+          index="08"
           eyebrow="Contact"
           title={
             <>

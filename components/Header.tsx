@@ -48,13 +48,13 @@ export function Header() {
           <span className="hidden font-display text-sm font-semibold tracking-tight sm:block">{site.name}</span>
         </a>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {nav.map((n) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
-                  className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${
+                  className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors ${
                     active === n.id ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                   aria-current={active === n.id ? "true" : undefined}
@@ -76,7 +76,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button
-            className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink xl:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -93,7 +93,7 @@ export function Header() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] bg-bg/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] bg-bg/95 backdrop-blur-xl xl:hidden"
           >
             <ul className="shell flex flex-col pt-6">
               {nav.map((n, i) => (

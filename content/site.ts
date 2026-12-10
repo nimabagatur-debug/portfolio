@@ -415,6 +415,57 @@ export const webProjects: WebProject[] = [
   },
 ];
 
+/* ── Knowledge sharing (tutorials) ─────────────────────────── */
+
+export type Lesson = {
+  id: string;
+  title: string;
+  series: string; // e.g. "Transmission Pro" or "Transmission 101"
+  level: "Beginner" | "Pro";
+  topic: string; // e.g. "OTN", "DWDM", "PTN", "Microwave"
+  language: string; // e.g. "English", "Mongolian"
+  duration: string; // e.g. "2:26"
+  summary: string;
+  covers: string[];
+  video: string; // file in /public/videos, or a full YouTube/Facebook URL
+  poster?: string; // preview image shown before the video plays
+  slides?: string; // link to the slide deck
+  slideCount?: number;
+};
+
+export const lessons: Lesson[] = [
+  {
+    id: "otn-hierarchy",
+    title: "OTN hierarchy and mapping",
+    series: "Transmission Pro",
+    level: "Pro",
+    topic: "OTN",
+    language: "English",
+    duration: "2:26",
+    summary:
+      "How every client service rides a wavelength: the OTN layers and frame, ODU0 to ODU4 to ODUCn, tributary slots, mapping and multiplexing — with a worked example — plus overhead, alarms and troubleshooting. Based on ITU-T G.709.",
+    covers: [
+      "Why OTN, its layers and the frame",
+      "Rates and tributary slots",
+      "Mapping and multiplexing, with a worked example",
+      "Beyond 100G: ODUCn, OTUCn and FlexO",
+      "Overhead, alarms, troubleshooting and planning",
+      "Cheat sheet",
+    ],
+    video: "/videos/otn-hierarchy-pro-en.mp4",
+    poster: "/videos/otn-hierarchy-pro-en.jpg",
+    slides: "https://claude.ai/artifact/KcabxACoisNEsRwgfiR1Bb",
+    slideCount: 18,
+  },
+];
+
+// Topics in preparation — shown as "Coming soon". Delete a line when its lesson is published.
+export const upcomingLessons = [
+  "Protection: OLP, ODUk SNCP and ASON/WSON",
+  "Microwave XPIC and adaptive modulation",
+  "PTN tunnel and pseudowire troubleshooting",
+];
+
 /* ── Certifications, education & languages ────────────────── */
 
 export type Credential = {
@@ -469,6 +520,7 @@ export const nav = [
   { id: "topology", label: "Topology" },
   { id: "projects", label: "Projects" },
   { id: "web-apps", label: "Web & Apps" },
+  { id: "knowledge", label: "Knowledge" },
   { id: "credentials", label: "Credentials" },
   { id: "contact", label: "Contact" },
 ];
