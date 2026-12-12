@@ -25,7 +25,7 @@ export const site = {
 
   tagline: "Keeping a country's light paths running.",
   intro:
-    "Responsible for deploying, configuring, and maintaining the transmission networks that support Mobicom's (Mongolian mobile operator) mobile and data traffic, including OTN/WDM backbones, PTN, microwave, and optical fiber infrastructure. Professional experience dates back to 2005, covering equipment vendors Huawei and ZTE, followed by the operator side at Mobicom since 2013.",
+    "I deploy, configure and maintain the transmission networks that carry Mongolia's mobile and data traffic — OTN/WDM backbones, PTN, microwave and optical fiber. My career started in 2005, spanning equipment vendors Huawei and ZTE, and since 2013 the operator side at Mobicom.",
 
   email: "nyambaatar@mobicom.mn",
   linkedin: "https://www.linkedin.com/in/[your-profile]",
@@ -466,6 +466,86 @@ export const upcomingLessons = [
   "PTN tunnel and pseudowire troubleshooting",
 ];
 
+/* ── Network simulators ─────────────────────────────────────
+ * Each simulator is its own Vercel project. next.config.mjs shows it
+ * at www.nyambaatar.net/simulators/<slug>/ (see the "simulators" list there too).
+ */
+
+export type Simulator = {
+  slug: string; // part of the address: /simulators/<slug>/
+  name: string;
+  tagline: string;
+  summary: string;
+  features: string[];
+  tags: string[];
+  origin: string; // the simulator's own Vercel address
+  status: "Live" | "Coming soon";
+};
+
+export const simulators: Simulator[] = [
+  {
+    slug: "wdm",
+    name: "WDM Simulator",
+    tagline: "DWDM optical network lab",
+    summary:
+      "Build a DWDM network from OTM, OADM and OLA nodes joined by fiber pairs, add wavelength services, and watch per-channel power, OSNR and alarms respond. Measure with an OSA and OTDR, replay alarms step by step, and work through troubleshooting missions.",
+    features: [
+      "10G / 100G / 200G services with 1+1 protection",
+      "Patch boards and OTUs inside each node",
+      "Per-channel power, OSNR and correlated alarms",
+      "OSA and OTDR measurements",
+      "Alarm replay and troubleshooting missions",
+    ],
+    tags: ["WDM", "OTN", "Optical"],
+    origin: "https://wdm-simulator.vercel.app",
+    status: "Live",
+  },
+  {
+    slug: "ptn",
+    name: "PTN Simulator",
+    tagline: "Packet transport (MPLS-TP) lab",
+    summary:
+      "Build a PTN network and create E-Line, E-Tree and E-LAN services, including VLAN-based EV- services. Cut fibers or power off network elements and follow the effect through the physical, tunnel, pseudowire and service layers.",
+    features: [
+      "E-Line, E-Tree, E-LAN and EV- services",
+      "Fault injection: fiber cuts and NE power-off",
+      "Layered view: physical, tunnel, PW, service",
+      "1:1 APS protection switching and WTR",
+      "CLI with a built-in command and alarm guide",
+    ],
+    tags: ["PTN", "MPLS-TP", "Ethernet"],
+    origin: "https://ptn-simulator.vercel.app",
+    status: "Live",
+  },
+  {
+    slug: "ip",
+    name: "IP Network Simulator",
+    tagline: "Routers, switches and OSPF",
+    summary:
+      "A browser-based IP lab in the spirit of Packet Tracer: drag routers, switches, PCs and servers onto a canvas, cable them, and configure them through a Cisco- or Huawei-style CLI. Test with ping and traceroute and follow every packet.",
+    features: [
+      "100M / 1GE / 10GE links",
+      "CLI with command modes, static routes and OSPF",
+      "Animated ping and traceroute",
+      "Wireshark-style trace of ARP and frames",
+      "Commissioning and troubleshooting tasks",
+    ],
+    tags: ["IP", "OSPF", "CLI"],
+    origin: "https://ip-network.vercel.app",
+    status: "Live",
+  },
+  {
+    slug: "mobile",
+    name: "Mobile Network Simulator",
+    tagline: "Radio access and core",
+    summary: "A simulator for mobile networks. Link coming soon.",
+    features: [],
+    tags: ["Mobile"],
+    origin: "",
+    status: "Coming soon",
+  },
+];
+
 /* ── Certifications, education & languages ────────────────── */
 
 export type Credential = {
@@ -514,13 +594,13 @@ export const credentials: { group: string; icon: "award" | "education" | "langua
 
 /* ── Navigation ────────────────────────────────────────────── */
 
-export const nav = [
+export const nav: { id: string; label: string; href?: string }[] = [
   { id: "about", label: "About" },
   { id: "expertise", label: "Expertise" },
-  { id: "topology", label: "Topology" },
   { id: "projects", label: "Projects" },
   { id: "web-apps", label: "Web & Apps" },
   { id: "knowledge", label: "Knowledge" },
+  { id: "simulators", label: "Simulators", href: "/simulators/" },
   { id: "credentials", label: "Credentials" },
   { id: "contact", label: "Contact" },
 ];

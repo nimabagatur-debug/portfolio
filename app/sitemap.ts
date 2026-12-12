@@ -1,6 +1,13 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { simulators, site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: site.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
+  const now = new Date();
+  return [
+    { url: `${site.url}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/simulators/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...simulators
+      .filter((s) => s.status === "Live")
+      .map((s) => ({ url: `${site.url}/simulators/${s.slug}/`, lastModified: now, priority: 0.7 })),
+  ];
 }

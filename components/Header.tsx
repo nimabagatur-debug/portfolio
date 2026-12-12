@@ -6,8 +6,10 @@ import { Menu, X } from "lucide-react";
 import { nav, site } from "@/content/site";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Header() {
-  const [active, setActive] = useState<string>("");
+export function Header({ page = "home" }: { page?: "home" | "simulators" }) {
+  const onHome = page === "home";
+  const linkFor = (n: { id: string; href?: string }) => n.href ?? (onHome ? `#${n.id}` : `/#${n.id}`);
+  const [active, setActive] = useState<string>(onHome ? "" : page);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -22,7 +24,8 @@ export function Header() {
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    nav.forEach(({ id }) => {
+    nav.forEach(({ id, href }) => {
+      if (href || !onHome) return;
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
@@ -43,7 +46,7 @@ export function Header() {
       }`}
     >
       <div className="shell flex h-16 items-center justify-between">
-        <a href="#top" className="group flex items-center gap-3" aria-label={`${site.name} — back to top`}>
+        <a href={onHome ? "#top" : "/"} className="group flex items-center gap-3" aria-label={`${site.name} — back to top`}>
           <Logo />
           <span className="hidden font-display text-sm font-semibold tracking-tight sm:block">{site.name}</span>
         </a>
@@ -53,7 +56,7 @@ export function Header() {
             {nav.map((n) => (
               <li key={n.id}>
                 <a
-                  href={`#${n.id}`}
+                  href={linkFor(n)}
                   className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors ${
                     active === n.id ? "text-ink" : "text-muted hover:text-ink"
                   }`}
@@ -104,7 +107,7 @@ export function Header() {
                   transition={{ delay: 0.04 * i }}
                 >
                   <a
-                    href={`#${n.id}`}
+                    href={linkFor(n)}
                     onClick={() => setOpen(false)}
                     className="flex items-baseline gap-4 border-b border-line/60 py-5 font-display text-2xl"
                   >

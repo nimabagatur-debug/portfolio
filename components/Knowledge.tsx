@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, Clock, Globe2, Layers, PlayCircle, Presentation } from "lucide-react";
-import { lessons, upcomingLessons, webProjects } from "@/content/site";
+import { lessons, simulators, upcomingLessons, webProjects } from "@/content/site";
 import { SectionHeading } from "./ui";
 
 const isFile = (src: string) => !/^https?:\/\//.test(src);
@@ -136,6 +136,24 @@ export function Knowledge() {
             </ul>
           </div>
         )}
+
+        <a
+          href="/simulators/"
+          className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-lambda/40 bg-lambda/10 p-5 transition-colors hover:bg-lambda/15"
+        >
+          <span>
+            <span className="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">Network lab</span>
+            <span className="mt-1 block font-display text-lg font-semibold">Practice in my simulators</span>
+            <span className="text-sm text-muted">
+              {simulators
+                .filter((s) => s.status === "Live")
+                .map((s) => s.name.replace(" Simulator", ""))
+                .join(" · ")}{" "}
+              — free, in the browser
+            </span>
+          </span>
+          <ArrowUpRight size={20} className="shrink-0 text-lambda transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
 
         {handbook && (
           <a
