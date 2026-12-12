@@ -311,9 +311,95 @@ export type WebProject = {
   status: string; // e.g. "Live", "In development", "Prototype", "Internal tool"
   link: string; // full URL, e.g. "https://booknook-mn.vercel.app" — leave "" until ready
   hidden?: boolean; // true = not shown on the site (e.g. until launch)
+  /**
+   * Set this if the project also runs inside your site's Toolkit page,
+   * at www.nyambaatar.net/toolkit/<slug>/. Add the same slug to next.config.mjs.
+   */
+  toolkit?: { slug: string; category: "Simulators" | "Tools" };
 };
 
 export const webProjects: WebProject[] = [
+  {
+    id: "wdm-simulator",
+    name: "WDM Simulator",
+    tagline: "DWDM optical network lab",
+    outline:
+      "Build a DWDM network from OTM, OADM and OLA nodes joined by fiber pairs, add wavelength services, and watch per-channel power, OSNR and alarms respond. Measure with an OSA and OTDR, replay alarms step by step, and work through troubleshooting missions.",
+    features: [
+      "10G / 100G / 200G services with 1+1 protection",
+      "Patch boards and OTUs inside each node",
+      "Per-channel power, OSNR and correlated alarms",
+      "OSA and OTDR measurements",
+      "Alarm replay and troubleshooting missions",
+    ],
+    tech: ["WDM", "OTN", "Simulator"],
+    status: "Live",
+    link: "https://wdm-simulator.vercel.app",
+    toolkit: { slug: "wdm", category: "Simulators" },
+  },
+  {
+    id: "ptn-simulator",
+    name: "PTN Simulator",
+    tagline: "Packet transport (MPLS-TP) lab",
+    outline:
+      "Build a PTN network and create E-Line, E-Tree and E-LAN services, including VLAN-based EV- services. Cut fibers or power off network elements and follow the effect through the physical, tunnel, pseudowire and service layers.",
+    features: [
+      "E-Line, E-Tree, E-LAN and EV- services",
+      "Fault injection: fiber cuts and NE power-off",
+      "Layered view: physical, tunnel, PW, service",
+      "1:1 APS protection switching and WTR",
+      "CLI with a built-in command and alarm guide",
+    ],
+    tech: ["PTN", "MPLS-TP", "Simulator"],
+    status: "Live",
+    link: "https://ptn-simulator.vercel.app",
+    toolkit: { slug: "ptn", category: "Simulators" },
+  },
+  {
+    id: "ip-simulator",
+    name: "IP Network Simulator",
+    tagline: "Routers, switches and OSPF",
+    outline:
+      "A browser-based IP lab in the spirit of Packet Tracer: drag routers, switches, PCs and servers onto a canvas, cable them, and configure them through a Cisco- or Huawei-style CLI. Test with ping and traceroute and follow every packet.",
+    features: [
+      "100M / 1GE / 10GE links",
+      "CLI with command modes, static routes and OSPF",
+      "Animated ping and traceroute",
+      "Wireshark-style trace of ARP and frames",
+      "Commissioning and troubleshooting tasks",
+    ],
+    tech: ["IP", "OSPF", "Simulator"],
+    status: "Live",
+    link: "https://ip-network.vercel.app",
+    toolkit: { slug: "ip", category: "Simulators" },
+  },
+  {
+    id: "mobile-simulator",
+    name: "Mobile Network Simulator",
+    tagline: "Radio access and core",
+    outline: "A simulator for mobile networks, in the same family as the WDM, PTN and IP simulators.",
+    features: ["Radio access and core network", "Same hands-on style as the other simulators"],
+    tech: ["Mobile", "Simulator"],
+    status: "Coming soon",
+    link: "",
+  },
+  {
+    id: "handwriting",
+    name: "Гар бичиг · Handwriting",
+    tagline: "Typed text to handwritten pages",
+    outline:
+      "Turns typed text into realistic handwritten notebook pages, with full Cyrillic support including the Mongolian letters Ө and Ү. Free, no ads, and no user data stored.",
+    features: [
+      "Several handwriting styles, mixed for a natural look",
+      "Font size, line spacing and pen pressure",
+      "Ink colour and lined, grid or plain paper",
+      "Export as PNG images or one PDF",
+    ],
+    tech: ["Cyrillic", "MN / EN", "PDF export"],
+    status: "Live",
+    link: "https://hand-writing-pi.vercel.app",
+    toolkit: { slug: "handwriting", category: "Tools" },
+  },
   {
     id: "alarm-handbook",
     name: "Transmission Alarm Handbook",
@@ -324,6 +410,7 @@ export const webProjects: WebProject[] = [
     tech: ["Huawei", "ZTE", "MN / EN", "Vercel"],
     status: "Live",
     link: "https://trx-alarm-handbook.vercel.app",
+    toolkit: { slug: "alarm-handbook", category: "Tools" },
   },
   {
     id: "link-budget",
@@ -387,7 +474,7 @@ export const webProjects: WebProject[] = [
       "A virtual pet game starring a snow leopard cub. Care has to be balanced — too much or too little lowers its mood — with daily and weekly mood reports.",
     features: ["Balance-based care", "Mood reports", "Game-over limits"],
     tech: ["HTML / JS", "Game"],
-    status: "Prototype",
+    status: "Coming soon",
     link: "",
   },
   {
@@ -466,86 +553,6 @@ export const upcomingLessons = [
   "PTN tunnel and pseudowire troubleshooting",
 ];
 
-/* ── Network simulators ─────────────────────────────────────
- * Each simulator is its own Vercel project. next.config.mjs shows it
- * at www.nyambaatar.net/simulators/<slug>/ (see the "simulators" list there too).
- */
-
-export type Simulator = {
-  slug: string; // part of the address: /simulators/<slug>/
-  name: string;
-  tagline: string;
-  summary: string;
-  features: string[];
-  tags: string[];
-  origin: string; // the simulator's own Vercel address
-  status: "Live" | "Coming soon";
-};
-
-export const simulators: Simulator[] = [
-  {
-    slug: "wdm",
-    name: "WDM Simulator",
-    tagline: "DWDM optical network lab",
-    summary:
-      "Build a DWDM network from OTM, OADM and OLA nodes joined by fiber pairs, add wavelength services, and watch per-channel power, OSNR and alarms respond. Measure with an OSA and OTDR, replay alarms step by step, and work through troubleshooting missions.",
-    features: [
-      "10G / 100G / 200G services with 1+1 protection",
-      "Patch boards and OTUs inside each node",
-      "Per-channel power, OSNR and correlated alarms",
-      "OSA and OTDR measurements",
-      "Alarm replay and troubleshooting missions",
-    ],
-    tags: ["WDM", "OTN", "Optical"],
-    origin: "https://wdm-simulator.vercel.app",
-    status: "Live",
-  },
-  {
-    slug: "ptn",
-    name: "PTN Simulator",
-    tagline: "Packet transport (MPLS-TP) lab",
-    summary:
-      "Build a PTN network and create E-Line, E-Tree and E-LAN services, including VLAN-based EV- services. Cut fibers or power off network elements and follow the effect through the physical, tunnel, pseudowire and service layers.",
-    features: [
-      "E-Line, E-Tree, E-LAN and EV- services",
-      "Fault injection: fiber cuts and NE power-off",
-      "Layered view: physical, tunnel, PW, service",
-      "1:1 APS protection switching and WTR",
-      "CLI with a built-in command and alarm guide",
-    ],
-    tags: ["PTN", "MPLS-TP", "Ethernet"],
-    origin: "https://ptn-simulator.vercel.app",
-    status: "Live",
-  },
-  {
-    slug: "ip",
-    name: "IP Network Simulator",
-    tagline: "Routers, switches and OSPF",
-    summary:
-      "A browser-based IP lab in the spirit of Packet Tracer: drag routers, switches, PCs and servers onto a canvas, cable them, and configure them through a Cisco- or Huawei-style CLI. Test with ping and traceroute and follow every packet.",
-    features: [
-      "100M / 1GE / 10GE links",
-      "CLI with command modes, static routes and OSPF",
-      "Animated ping and traceroute",
-      "Wireshark-style trace of ARP and frames",
-      "Commissioning and troubleshooting tasks",
-    ],
-    tags: ["IP", "OSPF", "CLI"],
-    origin: "https://ip-network.vercel.app",
-    status: "Live",
-  },
-  {
-    slug: "mobile",
-    name: "Mobile Network Simulator",
-    tagline: "Radio access and core",
-    summary: "A simulator for mobile networks. Link coming soon.",
-    features: [],
-    tags: ["Mobile"],
-    origin: "",
-    status: "Coming soon",
-  },
-];
-
 /* ── Certifications, education & languages ────────────────── */
 
 export type Credential = {
@@ -598,10 +605,7 @@ export const nav: { id: string; label: string; href?: string }[] = [
   { id: "about", label: "About" },
   { id: "expertise", label: "Expertise" },
   { id: "projects", label: "Projects" },
-  { id: "web-apps", label: "Web & Apps" },
-  { id: "knowledge", label: "Knowledge" },
-  { id: "simulators", label: "Simulators", href: "/simulators/" },
-  { id: "credentials", label: "Credentials" },
+  { id: "toolkit", label: "Toolkit", href: "/toolkit/" },
   { id: "contact", label: "Contact" },
 ];
 

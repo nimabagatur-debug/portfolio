@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { about, careerHighlights, timeline } from "@/content/site";
 import { Reveal, SectionHeading, T } from "./ui";
+import { Credentials } from "./Credentials";
 
 export function About() {
   return (
@@ -63,6 +64,7 @@ export function About() {
         </div>
 
         <Timeline />
+        <Credentials />
       </div>
     </section>
   );

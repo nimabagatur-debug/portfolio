@@ -4,9 +4,7 @@ import { About } from "@/components/About";
 import { Expertise } from "@/components/Expertise";
 import { Topology } from "@/components/Topology";
 import { Projects } from "@/components/Projects";
-import { WebApps } from "@/components/WebApps";
-import { Knowledge } from "@/components/Knowledge";
-import { Credentials } from "@/components/Credentials";
+import { ToolkitTeaser } from "@/components/ToolkitTeaser";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -22,9 +20,7 @@ export default function Home() {
         <Expertise />
         <Topology />
         <Projects />
-        <WebApps />
-        <Knowledge />
-        <Credentials />
+        <ToolkitTeaser />
         <Contact />
       </main>
       <Footer />

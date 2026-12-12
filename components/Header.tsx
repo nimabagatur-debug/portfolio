@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { nav, site } from "@/content/site";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Header({ page = "home" }: { page?: "home" | "simulators" }) {
+export function Header({ page = "home" }: { page?: "home" | "toolkit" }) {
   const onHome = page === "home";
   const linkFor = (n: { id: string; href?: string }) => n.href ?? (onHome ? `#${n.id}` : `/#${n.id}`);
   const [active, setActive] = useState<string>(onHome ? "" : page);

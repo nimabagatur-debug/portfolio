@@ -1,25 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Calendar, UserRound } from "lucide-react";
 import { projectFilters, projects } from "@/content/site";
 import { SectionHeading, T, isPlaceholder, Reveal } from "./ui";
+import { WebAppsList } from "./WebApps";
+
+const tabs = [
+  { id: "engineering", label: "Engineering" },
+  { id: "web-apps", label: "Web & Apps" },
+] as const;
+type Tab = (typeof tabs)[number]["id"];
 
 export function Projects() {
   const tags = projectFilters;
   const [filter, setFilter] = useState<string>("All");
   const list = filter === "All" ? projects : projects.filter((p) => p.tags.includes(filter));
+  const [tab, setTab] = useState<Tab>("engineering");
+
+  // Links to #web-apps open the Web & Apps tab.
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash === "#web-apps") setTab("web-apps");
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
 
   return (
     <section id="projects" className="relative py-24 md:py-32">
       <div className="shell">
         <SectionHeading
           index="04"
-          eyebrow="Projects & experience"
+          eyebrow="Projects"
           title="Work that carries a nation's traffic."
-          lead="Selected areas of work. Details are kept at the level that can be shared publicly."
+          lead="Engineering work on carrier transmission networks — and the web tools, simulators and apps I build alongside it."
         />
+
+        <div id="web-apps" className="-mt-20 pt-20" aria-hidden />
+        <div role="tablist" aria-label="Project type" className="mb-10 inline-flex rounded-full border border-line bg-surface/60 p-1">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`relative isolate rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                tab === t.id ? "text-bg" : "text-muted hover:text-ink"
+              }`}
+            >
+              {tab === t.id && (
+                <motion.span layoutId="proj-tab" className="absolute inset-0 -z-10 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
+              )}
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {tab === "web-apps" ? (
+          <WebAppsList />
+        ) : (
+        <>
 
         <Reveal>
           <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects by technology">
@@ -109,6 +152,8 @@ export function Projects() {
             ))}
           </AnimatePresence>
         </motion.ul>
+        </>
+        )}
       </div>
     </section>
   );

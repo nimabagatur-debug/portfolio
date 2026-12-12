@@ -2,20 +2,18 @@
 
 import { Award, BookOpen, GraduationCap, Languages, Mic2 } from "lucide-react";
 import { credentials } from "@/content/site";
-import { Reveal, SectionHeading, T } from "./ui";
+import { Reveal, T } from "./ui";
 
 const icons = { award: Award, education: GraduationCap, languages: Languages, training: BookOpen, events: Mic2 };
 
+/** Shown at the end of the About section. */
 export function Credentials() {
   return (
-    <section id="credentials" className="relative py-24 md:py-32">
-      <div className="shell">
-        <SectionHeading
-          index="07"
-          eyebrow="Certifications & training"
-          title="Qualifications and languages."
-          lead="Certifications, education, languages and ongoing technical training."
-        />
+    <div id="credentials" className="mt-24 scroll-mt-20">
+      <div>
+        <Reveal>
+          <h3 className="eyebrow mb-8">Certifications, education &amp; languages</h3>
+        </Reveal>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {credentials.map((c, i) => {
@@ -27,7 +25,7 @@ export function Credentials() {
                     <span className="grid h-10 w-10 place-items-center rounded-lg border border-line text-lambda">
                       <Icon size={18} />
                     </span>
-                    <h3 className="font-display text-lg font-semibold tracking-tight">{c.group}</h3>
+                    <h4 className="font-display text-lg font-semibold tracking-tight">{c.group}</h4>
                   </div>
                   <ul className="mt-5 divide-y divide-line/70">
                     {c.items.map((it, j) => (
@@ -48,6 +46,6 @@ export function Credentials() {
           })}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
